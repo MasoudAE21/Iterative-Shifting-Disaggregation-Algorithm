@@ -1,5 +1,6 @@
 """Filter the full billing export by the supplied city subscription roster."""
 import csv
+import argparse
 import hashlib
 import json
 import re
@@ -15,9 +16,13 @@ def digest(path):
 
 
 def main():
-    roster = ROOT/'data/raw/qom_city_customers.csv'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--all-bg', action='store_true', help='Prepare all area roster customers and an all-types configuration')
+    args = parser.parse_args()
+    prefix = 'all_bg' if args.all_bg else 'qom_city'
+    roster = ROOT/f'data/raw/{prefix}_customers.csv'
     source = ROOT/'data/raw/new_bill_1403.csv'
-    output = ROOT/'data/prepared/qom_city_bills_1403.csv'
+    output = ROOT/f'data/prepared/{prefix}_bills_1403.csv'
     with roster.open(encoding='utf-8-sig', newline='') as stream:
         reader = csv.DictReader(stream)
         if reader.fieldnames != ['SubscriptionNumber']:
@@ -56,8 +61,8 @@ def main():
             verified[row['ConsumptionType']] += 1
     assert verified == counts
     temporary.replace(output)
-    for name, values in [('qom_city_customers_without_bills.csv', wanted-matched),
-                         ('qom_city_customers_without_type40_bills.csv', wanted-type40)]:
+    for name, values in [(f'{prefix}_customers_without_bills.csv', wanted-matched),
+                         (f'{prefix}_customers_without_type40_bills.csv', wanted-type40)]:
         with (output.parent/name).open('w', encoding='utf-8', newline='') as stream:
             writer = csv.writer(stream)
             writer.writerow(['SubscriptionNumber'])
@@ -70,10 +75,14 @@ def main():
                   customers_without_bills=len(wanted-matched), type40_customers=len(type40),
                   customers_without_type40_bills=len(wanted-type40), bills_by_type=dict(counts),
                   removed_customer_id_bom_rows=normalized_bom_rows)
-    (output.parent/'qom_city_bills_1403_preparation.json').write_text(json.dumps(report, indent=2)+'\n')
+    (output.parent/f'{prefix}_bills_1403_preparation.json').write_text(json.dumps(report, indent=2)+'\n')
     config_path = ROOT/'configs/city_final.json'
     config = json.loads(config_path.read_text())
     config['bills_path'] = output.relative_to(ROOT).as_posix()
+    if args.all_bg:
+        config['simulation']['consumption_types'] = None
+        config['output_directory'] = 'outputs/final_all_bg'
+        config_path = ROOT/'configs/all_bg_final.json'
     config_path.write_text(json.dumps(config, indent=2)+'\n')
     print(json.dumps(report, indent=2))
 
