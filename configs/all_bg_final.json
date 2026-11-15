@@ -5,8 +5,8 @@
   "simulation": {
     "mode": "provisional_cohort_isd",
     "engine": "scaled",
-    "alpha": 1e-06,
-    "n_lr_models": 10,
+    "alpha": 1e-04,
+    "n_lr_models": 75,
     "n_disagg_cycles": 10,
     "target_start": "2024-06-01",
     "target_end_exclusive": "2025-03-16",
