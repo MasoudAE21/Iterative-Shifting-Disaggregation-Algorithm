@@ -577,7 +577,7 @@ def export_outputs(selected, classes, daily, origin, cfg, out, run_id, modeled, 
     }
     return (audit, comparison)
 
-def run(root, cfg, output_dir=None, bills_path=None, weather_path=None, preloaded=None):
+def run(root, cfg, output_dir=None, bills_path=None, weather_path=None, preloaded=None, experiment_minimal=False):
     """Execute ingestion, modeling, exports, and provenance recording.
 
     Writes artifacts to the output directory and returns the run manifest.
@@ -657,7 +657,7 @@ def run(root, cfg, output_dir=None, bills_path=None, weather_path=None, preloade
             values,
             np.arange(origin, domain_end),
             cfg.timezone,
-            plot_directory=out / 'weather_plots',
+            plot_directory=None if experiment_minimal else out / 'weather_plots',
             target_start=cfg.target_start,
             target_end_exclusive=cfg.target_end_exclusive,
         )
@@ -665,8 +665,9 @@ def run(root, cfg, output_dir=None, bills_path=None, weather_path=None, preloade
             from .fourier import fit_tbs_fourier
             daily['TBS_fourier'], fourier_info = fit_tbs_fourier(root / cfg.tbs_path, daily.date_gregorian, cfg)
             (out / 'tbs_fourier_fit.json').write_text(json.dumps(fourier_info, indent=2), encoding='utf-8')
-        daily.to_parquet(out / 'daily_weather.parquet', index=False)
-        export_weather_features(daily, cfg.feature_preset, out / 'weather_features.csv')
+        if not experiment_minimal:
+            daily.to_parquet(out / 'daily_weather.parquet', index=False)
+            export_weather_features(daily, cfg.feature_preset, out / 'weather_features.csv')
         stage_seconds['weather_seconds'] = time.perf_counter() - stage_started_at
         normalized_bills = selected.copy()
         for field, ordinal_column in [('start_day', 'start_ordinal'), ('end_day_exclusive', 'end_ordinal')]:
@@ -685,6 +686,16 @@ def run(root, cfg, output_dir=None, bills_path=None, weather_path=None, preloade
             exposure,
         ) = allocate_model(accepted, classes, daily, origin, cfg, out)
         stage_seconds['model_seconds'] = time.perf_counter() - stage_started_at
+        if experiment_minimal:
+            if result is None:
+                raise RuntimeError(f'Experiment solver unavailable: {diagnostics}')
+            pd.DataFrame({
+                'date_gregorian': daily.date_gregorian,
+                'modeled_total_m3': result.y,
+                'regression_prediction_m3': result.prediction,
+            }).to_csv(out / 'simulation_daily_comparison.csv', index=False)
+            return {'configuration': cfg.as_dict(), 'model_diagnostics': diagnostics,
+                    'output_scope': 'modeled population only; excludes fallback customers'}
         stage_rss['after_solve_checkpoint'] = memory.process.memory_info().rss
         normalized_bills['model_group_id'] = np.where(
             normalized_bills.bill_id.astype(str).isin(bill_lookup),

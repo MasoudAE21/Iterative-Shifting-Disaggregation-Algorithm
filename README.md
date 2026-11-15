@@ -331,3 +331,28 @@ This holds the summer fraction at 0.95, minimum coverage at 30 days, fallback at
 The config explicitly selects `source: "working_tree"`. The runner freezes the current checkout's source, including uncommitted changes and new files, once at batch start; every working-tree model receives that same copy. The configured branch must be checked out. `working_source/working_tree_snapshot.json` records the base commit and per-file SHA256 hashes, and each run retains a copy. Existing configs continue using committed branch snapshots by default.
 
 Each invocation writes a fresh timestamped batch under `outputs/summer_floor_grid`, with the same customer profile PNGs/CSVs, aggregate TBS comparison, metrics CSV/JSON, report, validation, and completion files as previous grid runs. The same 12 fixed plus 5 random customers are used across all six combinations. Winter/full-simulation windows, date exclusions, and TBS truth scales are copied from the prior experiment config. Every simulation comparison also retains the new total-floor column.
+
+### Day trajectory experiments
+
+Run `python scripts/run_day_experiment.py --config configs/my_experiment.json`.
+The default trace date is **2025-02-10**; change it with `--date YYYY-MM-DD`.
+A config is a partial JSON object, for example
+`{"alpha": 0.0001, "n_lr_models": 5, "n_disagg_cycles": 3, "feature_preset": "town_custom_v1"}`.
+Each invocation uses the current checkout (including local code/feature changes),
+a new timestamped output directory, and saves its resolved configuration.
+Use `--output outputs/my_unique_experiment` for a named, new directory.
+
+`day_iteration_trace.csv` records initialization, each regression, and every
+completed disaggregation cycle. Indices are one-based; zero means initialization
+or no cycle yet. `modeled_total_m3` is the solver population's aggregate;
+`regression_prediction_m3` is the fitted profile, which need not conserve bills.
+Regression does not itself change the allocated total. The normal pipeline also
+exports `simulation_daily_comparison.csv` with final daily population results.
+Uniform fallback customers, if present, are included in pipeline outputs but not
+in the solver trace. A fallback with no solver produces only the trace header.
+
+For faster exploratory runs use `--max-customers 1000` (changes population and
+therefore totals), or reduce `n_lr_models` / `n_disagg_cycles` in the JSON.
+The runner disables checkpoints and optional customer CSV copies only for its
+own process. Conservation checks and normal final reports remain enabled.
+Sampling results should not be compared as full-population totals.

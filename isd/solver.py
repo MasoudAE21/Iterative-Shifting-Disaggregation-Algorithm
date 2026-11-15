@@ -363,7 +363,7 @@ def state_lock(state, X, mask, cfg, reference_weights=None):
     return digest.hexdigest()
 
 def solve(state, X, cfg, fit_mask=None, checkpoint_path=None, storage=None, stop_after_cycles=None, exposure=None,
-          reference_weights=None):
+          reference_weights=None, observer=None):
     """Fit fixed aggregate predictions and shift full bill intervals sequentially."""
     started_at = time.perf_counter()
     cfg.validate()
@@ -398,6 +398,8 @@ def solve(state, X, cfg, fit_mask=None, checkpoint_path=None, storage=None, stop
         state.offsets,
         state.n_days,
     )
+    if observer is not None:
+        observer('initial', 0, 0, daily_total, None)
     iteration_diagnostics = []
     cycle_diagnostics = []
     total_noops = 0
@@ -446,6 +448,8 @@ def solve(state, X, cfg, fit_mask=None, checkpoint_path=None, storage=None, stop
             outer_noops = 0
             first_cycle = 0
             beta, prediction, fit_info = lstsq_diagnostics(X, daily_total, fit_rows, cfg)
+        if observer is not None:
+            observer('regression', outer_index + 1, 0, daily_total, prediction)
         prediction.setflags(write=False)
         prediction_hash = hashlib.sha256(prediction.tobytes()).hexdigest()
         for cycle_index in range(first_cycle, cfg.n_disagg_cycles):
@@ -490,6 +494,8 @@ def solve(state, X, cfg, fit_mask=None, checkpoint_path=None, storage=None, stop
             if hashlib.sha256(prediction.tobytes()).hexdigest() != prediction_hash:
                 raise ArithmeticError('Prediction mutated')
             daily_total = recomputed_total
+            if observer is not None:
+                observer('disaggregation', outer_index + 1, cycle_index + 1, daily_total, prediction)
             cycle_diagnostics.append(
                 {
                     'outer': outer_index,
