@@ -1,0 +1,1519 @@
+{
+  "profile": "configs/major_final_v2.json",
+  "original_fits": 75,
+  "original_sweeps": 10,
+  "settings": {
+    "mode": "provisional_cohort_isd",
+    "engine": "scaled",
+    "alpha": 0.0001,
+    "n_lr_models": 2,
+    "n_disagg_cycles": 2,
+    "target_start": "2024-09-19",
+    "target_end_exclusive": "2024-10-09",
+    "timezone": "Asia/Tehran",
+    "feature_preset": "town_custom_v1",
+    "endpoint_convention": "inclusive",
+    "endpoint_confirmed": true,
+    "calendar_origin_confirmed": false,
+    "day_basis_confirmed": true,
+    "target_year_confirmed": true,
+    "target_jalali_year_candidate": 1403,
+    "physical_zero_confirmed": false,
+    "export_unmodified_confirmed": false,
+    "consumption_unit": "m3",
+    "provider_variable_definition": "daily_mean_apparent_temperature_and_max_wind",
+    "weather_adapter": "daily_date_labels_v1",
+    "allow_daily_timezone_mismatch": true,
+    "ordering_version": "customer_start_end_bill_id_v1",
+    "coverage_policy": "observed_support_isd_v1",
+    "zero_residual_policy": "keep_current",
+    "residual_tolerance_policy": "64eps_length_max_scale_v1",
+    "reconciliation_atol": 1e-08,
+    "reconciliation_rtol": 1e-10,
+    "regression_rcond": null,
+    "exposure_scaled": true,
+    "production": false,
+    "max_customers": null,
+    "sample_scope": "universe",
+    "consumption_types": null,
+    "sample_seed": "isd_pilot_v1:",
+    "peak_mode": "individual",
+    "export_customer_daily_csv": false,
+    "row_group_size": 100000,
+    "ingestion_chunk_size": 100000,
+    "memmap_threshold_mb": 256,
+    "checkpoint": false,
+    "resume": false,
+    "bill_boundary_policy": "monthly_weighted",
+    "bill_window": "target",
+    "simulation_start": "2024-09-19",
+    "simulation_end_exclusive": "2024-10-09",
+    "max_bill_days": 150,
+    "bill_duration_scope": "boundary",
+    "bill_date_format": "%Y-%m-%d",
+    "tbs_fourier_harmonics": 3,
+    "tbs_fourier_period_days": 365.2425,
+    "tbs_path": null,
+    "initialization": "uniform",
+    "redistribution_floor": 0.0,
+    "individual_reference_strength": 0.0,
+    "customer_summer_floor": true,
+    "summer_floor_fraction": 0.95,
+    "summer_min_covered_days": 10,
+    "summer_fallback_fraction": 0.1,
+    "divide_consumption_by_unit_count": false
+  },
+  "monthly_weights": [
+    1.0,
+    1.0,
+    0.57,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.2,
+    0.55,
+    0.8
+  ],
+  "customer_ids": [
+    "00000000001",
+    "00000000002",
+    "00000000003",
+    "00000000004",
+    "00000000005",
+    "00000000006",
+    "00000000007",
+    "00000000008",
+    "00000000009",
+    "00000000010"
+  ],
+  "bills": [
+    {
+      "customer_id": "00000000010",
+      "bill_id": "56adef8a60cdbf27761b3cbe5c2c78498ddeab155fcbac1ce977de6adcfc888f",
+      "start_day": 13,
+      "end_day_exclusive": 26,
+      "total": 117.0
+    },
+    {
+      "customer_id": "00000000010",
+      "bill_id": "fc646a1d1aa3fe70fd9f45d1e72a3da1d0616438fb81b38915cfae1fc325696a",
+      "start_day": 7,
+      "end_day_exclusive": 13,
+      "total": 174.75
+    },
+    {
+      "customer_id": "00000000010",
+      "bill_id": "4838638c06b819e825af8f8599270cecd1d64e1f70c1a4b43958046b728eba0c",
+      "start_day": 0,
+      "end_day_exclusive": 7,
+      "total": 126.5
+    },
+    {
+      "customer_id": "00000000009",
+      "bill_id": "2cf1eb345690b1294d24220f09af1507a571fdf3fe4d28145d888642fa16ca88",
+      "start_day": 9,
+      "end_day_exclusive": 20,
+      "total": 132.5
+    },
+    {
+      "customer_id": "00000000009",
+      "bill_id": "9dec114d3417337ae8b50f7ece527745fb01e3f2c204b5c9c97daeca977178a6",
+      "start_day": 0,
+      "end_day_exclusive": 5,
+      "total": 160.25
+    },
+    {
+      "customer_id": "00000000008",
+      "bill_id": "9e055afd5a739ad502fa5664af66036e8878d12c736d20c31044b61770fc08da",
+      "start_day": 10,
+      "end_day_exclusive": 26,
+      "total": 416.25
+    },
+    {
+      "customer_id": "00000000008",
+      "bill_id": "b4e78e5361016918f8eecba6bb973961e754418d8381f00e94d98fd94c0c6289",
+      "start_day": 3,
+      "end_day_exclusive": 10,
+      "total": 105.0
+    },
+    {
+      "customer_id": "00000000007",
+      "bill_id": "2bab6500d997799f7995d797420c434af95691b54581bfd85520900903e2a40e",
+      "start_day": 20,
+      "end_day_exclusive": 24,
+      "total": 124.5
+    },
+    {
+      "customer_id": "00000000007",
+      "bill_id": "d945fb8ac43b763cb2187c1450d03650a242a2af11618319a85cd714171628f1",
+      "start_day": 7,
+      "end_day_exclusive": 16,
+      "total": 180.25
+    },
+    {
+      "customer_id": "00000000007",
+      "bill_id": "842d627ad3d326d73d2ebc4b3f10b53d89995a43e020a93dd4edba610326caee",
+      "start_day": 1,
+      "end_day_exclusive": 7,
+      "total": 54.0
+    },
+    {
+      "customer_id": "00000000007",
+      "bill_id": "693fb22958a6dc329a6ced26579fe36414a68dd545f7e8bc286beed9fd05163a",
+      "start_day": -8,
+      "end_day_exclusive": 0,
+      "total": 232.75
+    },
+    {
+      "customer_id": "00000000006",
+      "bill_id": "970f3b6591d3b5115d91547c16edeee64317d8b3b64940d6f2b3cfe83703b6c1",
+      "start_day": 15,
+      "end_day_exclusive": 20,
+      "total": 15.0
+    },
+    {
+      "customer_id": "00000000006",
+      "bill_id": "f2d27af857fe37fc99d518356a0dfd4a6d6bf5fda6d4ed48f38ce6d4dc8f206c",
+      "start_day": 6,
+      "end_day_exclusive": 15,
+      "total": 0.0
+    },
+    {
+      "customer_id": "00000000006",
+      "bill_id": "2eef1cd7da36df629741ee4aa412156f47c012a5789561c5ef09eba0dec34afc",
+      "start_day": 0,
+      "end_day_exclusive": 3,
+      "total": 36.5
+    },
+    {
+      "customer_id": "00000000005",
+      "bill_id": "5c688053e29629c57912aeb121adbda901809ceb587220daa8b385cb05479f16",
+      "start_day": 0,
+      "end_day_exclusive": 10,
+      "total": 260.25
+    },
+    {
+      "customer_id": "00000000004",
+      "bill_id": "167fe8377aa4a7c99a55df9adaec42fe7047461f4f652b53c0f83a128950f508",
+      "start_day": 0,
+      "end_day_exclusive": 9,
+      "total": 81.0
+    },
+    {
+      "customer_id": "00000000003",
+      "bill_id": "e32bd59eb09771f306ca8e07d025f8d9a86049f789f309791b934547ff786f31",
+      "start_day": 11,
+      "end_day_exclusive": 26,
+      "total": 210.25
+    },
+    {
+      "customer_id": "00000000003",
+      "bill_id": "3ba479010fc77a437dddfdaddfd9c73763f4c12f45f5bb7865ce18495bc1f328",
+      "start_day": 6,
+      "end_day_exclusive": 11,
+      "total": 15.0
+    },
+    {
+      "customer_id": "00000000003",
+      "bill_id": "aee5d7ff06bb455c5bbad3aafa0e80739f9375181c2fa6b36b741c2b272ff820",
+      "start_day": -4,
+      "end_day_exclusive": 6,
+      "total": 230.75
+    },
+    {
+      "customer_id": "00000000002",
+      "bill_id": "8030d62e08a92f1d18311eee2316fba12ca30d1735e2aaee9518e41ad6fd7632",
+      "start_day": 12,
+      "end_day_exclusive": 18,
+      "total": 168.0
+    },
+    {
+      "customer_id": "00000000002",
+      "bill_id": "965613bb0cf5db5d1c74d46f0d34403b96fcef2de00592fdb1c1d78eaafe4a22",
+      "start_day": 4,
+      "end_day_exclusive": 9,
+      "total": 85.75
+    },
+    {
+      "customer_id": "00000000002",
+      "bill_id": "f89ee75fea8406d176483503a235179d7a6c6d57a087ddb919bf7d4d5cbf657e",
+      "start_day": -147,
+      "end_day_exclusive": 4,
+      "total": 906.5
+    },
+    {
+      "customer_id": "00000000001",
+      "bill_id": "8eec25a76d3afefa2990a072375791fa51270605ef6cff018df81918e71c4c27",
+      "start_day": 12,
+      "end_day_exclusive": 20,
+      "total": 88.75
+    },
+    {
+      "customer_id": "00000000001",
+      "bill_id": "ef2f4a62674c93316edc922e46a7db7be115fb1b045059df9cb38fcf5e8f2b37",
+      "start_day": 5,
+      "end_day_exclusive": 12,
+      "total": 217.5
+    },
+    {
+      "customer_id": "00000000001",
+      "bill_id": "997aff6a003db647178d9cac7c9f4aaac75c4d5bbdabcb27eb6eb7f70bfc14ed",
+      "start_day": -145,
+      "end_day_exclusive": 5,
+      "total": 3000.25
+    }
+  ],
+  "weather": [
+    {
+      "date": "2024-09-19",
+      "apparent_temperature_c": 8.0,
+      "max_wind_kmh": 4.0
+    },
+    {
+      "date": "2024-09-20",
+      "apparent_temperature_c": 15.25,
+      "max_wind_kmh": 15.0
+    },
+    {
+      "date": "2024-09-21",
+      "apparent_temperature_c": 22.5,
+      "max_wind_kmh": 26.0
+    },
+    {
+      "date": "2024-09-22",
+      "apparent_temperature_c": 10.0,
+      "max_wind_kmh": 5.0
+    },
+    {
+      "date": "2024-09-23",
+      "apparent_temperature_c": 17.25,
+      "max_wind_kmh": 16.0
+    },
+    {
+      "date": "2024-09-24",
+      "apparent_temperature_c": 25.5,
+      "max_wind_kmh": 27.0
+    },
+    {
+      "date": "2024-09-25",
+      "apparent_temperature_c": 13.0,
+      "max_wind_kmh": 6.0
+    },
+    {
+      "date": "2024-09-26",
+      "apparent_temperature_c": 20.25,
+      "max_wind_kmh": 17.0
+    },
+    {
+      "date": "2024-09-27",
+      "apparent_temperature_c": 8.5,
+      "max_wind_kmh": 28.0
+    },
+    {
+      "date": "2024-09-28",
+      "apparent_temperature_c": 15.0,
+      "max_wind_kmh": 7.0
+    },
+    {
+      "date": "2024-09-29",
+      "apparent_temperature_c": 23.25,
+      "max_wind_kmh": 18.0
+    },
+    {
+      "date": "2024-09-30",
+      "apparent_temperature_c": 11.5,
+      "max_wind_kmh": 29.0
+    },
+    {
+      "date": "2024-10-01",
+      "apparent_temperature_c": 18.0,
+      "max_wind_kmh": 8.0
+    },
+    {
+      "date": "2024-10-02",
+      "apparent_temperature_c": 25.25,
+      "max_wind_kmh": 19.0
+    },
+    {
+      "date": "2024-10-03",
+      "apparent_temperature_c": 13.5,
+      "max_wind_kmh": 30.0
+    },
+    {
+      "date": "2024-10-04",
+      "apparent_temperature_c": 21.0,
+      "max_wind_kmh": 9.0
+    },
+    {
+      "date": "2024-10-05",
+      "apparent_temperature_c": 9.25,
+      "max_wind_kmh": 20.0
+    },
+    {
+      "date": "2024-10-06",
+      "apparent_temperature_c": 16.5,
+      "max_wind_kmh": 31.0
+    },
+    {
+      "date": "2024-10-07",
+      "apparent_temperature_c": 23.0,
+      "max_wind_kmh": 10.0
+    },
+    {
+      "date": "2024-10-08",
+      "apparent_temperature_c": 11.25,
+      "max_wind_kmh": 21.0
+    }
+  ],
+  "predictor_columns": [
+    "intercept",
+    "HDD65_ma3",
+    "HDD65",
+    "CDD65",
+    "HDDpW65"
+  ],
+  "daily_predictors": [
+    [
+      1.0,
+      18.6,
+      18.6,
+      0.0,
+      17.95899937849596
+    ],
+    [
+      1.0,
+      5.549999999999997,
+      5.549999999999997,
+      0.0,
+      5.641752641392167
+    ],
+    [
+      1.0,
+      8.049999999999999,
+      0.0,
+      7.5,
+      0.0
+    ],
+    [
+      1.0,
+      6.849999999999999,
+      15.0,
+      0.0,
+      14.541330018645123
+    ],
+    [
+      1.0,
+      5.650000000000001,
+      1.9500000000000028,
+      0.0,
+      1.997386575512744
+    ],
+    [
+      1.0,
+      5.650000000000001,
+      0.0,
+      12.900000000000006,
+      0.0
+    ],
+    [
+      1.0,
+      3.8499999999999988,
+      9.599999999999994,
+      0.0,
+      9.343741454319447
+    ],
+    [
+      1.0,
+      3.199999999999998,
+      0.0,
+      3.450000000000003,
+      0.0
+    ],
+    [
+      1.0,
+      9.099999999999998,
+      17.700000000000003,
+      0.0,
+      19.780217526413924
+    ],
+    [
+      1.0,
+      7.9,
+      6.0,
+      0.0,
+      5.863144810441268
+    ],
+    [
+      1.0,
+      7.9,
+      0.0,
+      8.849999999999994,
+      0.0
+    ],
+    [
+      1.0,
+      6.099999999999999,
+      12.299999999999997,
+      0.0,
+      13.84113113735239
+    ],
+    [
+      1.0,
+      4.299999999999997,
+      0.5999999999999943,
+      0.0,
+      0.5886451211932822
+    ],
+    [
+      1.0,
+      4.299999999999997,
+      0.0,
+      12.450000000000003,
+      0.0
+    ],
+    [
+      1.0,
+      3.0999999999999988,
+      8.700000000000003,
+      0.0,
+      9.857656929770048
+    ],
+    [
+      1.0,
+      2.900000000000001,
+      0.0,
+      4.800000000000011,
+      0.0
+    ],
+    [
+      1.0,
+      8.349999999999998,
+      16.349999999999994,
+      0.0,
+      17.25539776258545
+    ],
+    [
+      1.0,
+      6.549999999999996,
+      3.299999999999997,
+      0.0,
+      3.7647482908638876
+    ],
+    [
+      1.0,
+      6.549999999999996,
+      0.0,
+      8.400000000000006,
+      0.0
+    ],
+    [
+      1.0,
+      5.349999999999999,
+      12.75,
+      0.0,
+      13.555096333126164
+    ]
+  ],
+  "preparation": {
+    "bill_ledger": [
+      {
+        "bill_id": "997aff6a003db647178d9cac7c9f4aaac75c4d5bbdabcb27eb6eb7f70bfc14ed",
+        "action": "monthly_weighted",
+        "start_day": 0,
+        "end_day_exclusive": 5,
+        "total": 100.00833333333323,
+        "summer_days": 12,
+        "floor_source": "customer_summer",
+        "daily_floor": 20.001666666666644
+      },
+      {
+        "bill_id": "ef2f4a62674c93316edc922e46a7db7be115fb1b045059df9cb38fcf5e8f2b37",
+        "action": "unchanged",
+        "start_day": 5,
+        "end_day_exclusive": 12,
+        "total": 217.5,
+        "summer_days": 12,
+        "floor_source": "customer_summer",
+        "daily_floor": 25.136076388888878
+      },
+      {
+        "bill_id": "8eec25a76d3afefa2990a072375791fa51270605ef6cff018df81918e71c4c27",
+        "action": "unchanged",
+        "start_day": 12,
+        "end_day_exclusive": 20,
+        "total": 88.75,
+        "summer_days": 12,
+        "floor_source": "customer_summer",
+        "daily_floor": 11.09375
+      },
+      {
+        "bill_id": "f89ee75fea8406d176483503a235179d7a6c6d57a087ddb919bf7d4d5cbf657e",
+        "action": "excluded_duration"
+      },
+      {
+        "bill_id": "965613bb0cf5db5d1c74d46f0d34403b96fcef2de00592fdb1c1d78eaafe4a22",
+        "action": "unchanged",
+        "start_day": 4,
+        "end_day_exclusive": 9,
+        "total": 85.75,
+        "summer_days": 5,
+        "floor_source": "insufficient_summer_fallback",
+        "daily_floor": 1.7149999999999999
+      },
+      {
+        "bill_id": "8030d62e08a92f1d18311eee2316fba12ca30d1735e2aaee9518e41ad6fd7632",
+        "action": "unchanged",
+        "start_day": 12,
+        "end_day_exclusive": 18,
+        "total": 168.0,
+        "summer_days": 5,
+        "floor_source": "insufficient_summer_fallback",
+        "daily_floor": 2.8000000000000003
+      },
+      {
+        "bill_id": "aee5d7ff06bb455c5bbad3aafa0e80739f9375181c2fa6b36b741c2b272ff820",
+        "action": "monthly_weighted",
+        "start_day": 0,
+        "end_day_exclusive": 6,
+        "total": 138.45,
+        "summer_days": 12,
+        "floor_source": "customer_summer",
+        "daily_floor": 13.232268518518518
+      },
+      {
+        "bill_id": "3ba479010fc77a437dddfdaddfd9c73763f4c12f45f5bb7865ce18495bc1f328",
+        "action": "unchanged",
+        "start_day": 6,
+        "end_day_exclusive": 11,
+        "total": 15.0,
+        "summer_days": 12,
+        "floor_source": "customer_summer",
+        "daily_floor": 3.0
+      },
+      {
+        "bill_id": "e32bd59eb09771f306ca8e07d025f8d9a86049f789f309791b934547ff786f31",
+        "action": "monthly_weighted",
+        "start_day": 11,
+        "end_day_exclusive": 20,
+        "total": 123.24999999999999,
+        "summer_days": 12,
+        "floor_source": "customer_summer",
+        "daily_floor": 13.232268518518518
+      },
+      {
+        "bill_id": "167fe8377aa4a7c99a55df9adaec42fe7047461f4f652b53c0f83a128950f508",
+        "action": "unchanged",
+        "start_day": 0,
+        "end_day_exclusive": 9,
+        "total": 81.0,
+        "summer_days": 9,
+        "floor_source": "insufficient_summer_fallback",
+        "daily_floor": 0.9
+      },
+      {
+        "bill_id": "5c688053e29629c57912aeb121adbda901809ceb587220daa8b385cb05479f16",
+        "action": "unchanged",
+        "start_day": 0,
+        "end_day_exclusive": 10,
+        "total": 260.25,
+        "summer_days": 10,
+        "floor_source": "customer_summer",
+        "daily_floor": 24.72375
+      },
+      {
+        "bill_id": "2eef1cd7da36df629741ee4aa412156f47c012a5789561c5ef09eba0dec34afc",
+        "action": "unchanged",
+        "start_day": 0,
+        "end_day_exclusive": 3,
+        "total": 36.5,
+        "summer_days": 9,
+        "floor_source": "insufficient_summer_fallback",
+        "daily_floor": 1.2166666666666668
+      },
+      {
+        "bill_id": "f2d27af857fe37fc99d518356a0dfd4a6d6bf5fda6d4ed48f38ce6d4dc8f206c",
+        "action": "unchanged",
+        "start_day": 6,
+        "end_day_exclusive": 15,
+        "total": 0.0,
+        "summer_days": 9,
+        "floor_source": "insufficient_summer_fallback",
+        "daily_floor": 0.0
+      },
+      {
+        "bill_id": "970f3b6591d3b5115d91547c16edeee64317d8b3b64940d6f2b3cfe83703b6c1",
+        "action": "unchanged",
+        "start_day": 15,
+        "end_day_exclusive": 20,
+        "total": 15.0,
+        "summer_days": 9,
+        "floor_source": "insufficient_summer_fallback",
+        "daily_floor": 0.30000000000000004
+      },
+      {
+        "bill_id": "693fb22958a6dc329a6ced26579fe36414a68dd545f7e8bc286beed9fd05163a",
+        "action": "excluded"
+      },
+      {
+        "bill_id": "842d627ad3d326d73d2ebc4b3f10b53d89995a43e020a93dd4edba610326caee",
+        "action": "unchanged",
+        "start_day": 1,
+        "end_day_exclusive": 7,
+        "total": 54.0,
+        "summer_days": 11,
+        "floor_source": "customer_summer",
+        "daily_floor": 9.0
+      },
+      {
+        "bill_id": "d945fb8ac43b763cb2187c1450d03650a242a2af11618319a85cd714171628f1",
+        "action": "unchanged",
+        "start_day": 7,
+        "end_day_exclusive": 16,
+        "total": 180.25,
+        "summer_days": 11,
+        "floor_source": "customer_summer",
+        "daily_floor": 13.311994949494949
+      },
+      {
+        "bill_id": "2bab6500d997799f7995d797420c434af95691b54581bfd85520900903e2a40e",
+        "action": "excluded"
+      },
+      {
+        "bill_id": "b4e78e5361016918f8eecba6bb973961e754418d8381f00e94d98fd94c0c6289",
+        "action": "unchanged",
+        "start_day": 3,
+        "end_day_exclusive": 10,
+        "total": 105.0,
+        "summer_days": 9,
+        "floor_source": "insufficient_summer_fallback",
+        "daily_floor": 1.5
+      },
+      {
+        "bill_id": "9e055afd5a739ad502fa5664af66036e8878d12c736d20c31044b61770fc08da",
+        "action": "monthly_weighted",
+        "start_day": 10,
+        "end_day_exclusive": 20,
+        "total": 249.75,
+        "summer_days": 9,
+        "floor_source": "insufficient_summer_fallback",
+        "daily_floor": 2.4975000000000005
+      },
+      {
+        "bill_id": "9dec114d3417337ae8b50f7ece527745fb01e3f2c204b5c9c97daeca977178a6",
+        "action": "unchanged",
+        "start_day": 0,
+        "end_day_exclusive": 5,
+        "total": 160.25,
+        "summer_days": 8,
+        "floor_source": "insufficient_summer_fallback",
+        "daily_floor": 3.205
+      },
+      {
+        "bill_id": "2cf1eb345690b1294d24220f09af1507a571fdf3fe4d28145d888642fa16ca88",
+        "action": "unchanged",
+        "start_day": 9,
+        "end_day_exclusive": 20,
+        "total": 132.5,
+        "summer_days": 8,
+        "floor_source": "insufficient_summer_fallback",
+        "daily_floor": 1.2045454545454546
+      },
+      {
+        "bill_id": "4838638c06b819e825af8f8599270cecd1d64e1f70c1a4b43958046b728eba0c",
+        "action": "unchanged",
+        "start_day": 0,
+        "end_day_exclusive": 7,
+        "total": 126.5,
+        "summer_days": 12,
+        "floor_source": "customer_summer",
+        "daily_floor": 18.071428571428573
+      },
+      {
+        "bill_id": "fc646a1d1aa3fe70fd9f45d1e72a3da1d0616438fb81b38915cfae1fc325696a",
+        "action": "unchanged",
+        "start_day": 7,
+        "end_day_exclusive": 13,
+        "total": 174.75,
+        "summer_days": 12,
+        "floor_source": "customer_summer",
+        "daily_floor": 21.543229166666663
+      },
+      {
+        "bill_id": "56adef8a60cdbf27761b3cbe5c2c78498ddeab155fcbac1ce977de6adcfc888f",
+        "action": "monthly_weighted",
+        "start_day": 13,
+        "end_day_exclusive": 20,
+        "total": 63.0,
+        "summer_days": 12,
+        "floor_source": "customer_summer",
+        "daily_floor": 9.0
+      }
+    ],
+    "covered_customers": [
+      7,
+      8,
+      8,
+      8,
+      9,
+      8,
+      9,
+      9,
+      9,
+      8,
+      7,
+      7,
+      8,
+      8,
+      8,
+      8,
+      7,
+      7,
+      6,
+      6
+    ],
+    "exposure": [
+      0.7,
+      0.8,
+      0.8,
+      0.8,
+      0.9,
+      0.8,
+      0.9,
+      0.9,
+      0.9,
+      0.8,
+      0.7,
+      0.7,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.7,
+      0.7,
+      0.6,
+      0.6
+    ],
+    "fit_mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "scaling": {
+      "temperature_basis": "daily_mean_apparent",
+      "features": [
+        "intercept",
+        "HDD65_ma3",
+        "HDD65",
+        "CDD65",
+        "HDDpW65"
+      ],
+      "means": [
+        0.0,
+        6.489999999999999,
+        6.419999999999999,
+        2.9175000000000013,
+        6.699462399005593
+      ],
+      "population_std": [
+        1.0,
+        3.308949984511704,
+        6.673836977331706,
+        4.422959275191216,
+        6.963610572549836
+      ],
+      "exposure_scaled_design": true
+    },
+    "python_design": [
+      [
+        0.7,
+        2.561839870556683,
+        1.2775259612962282,
+        -0.461738368574897,
+        1.131837543689244
+      ],
+      [
+        0.8,
+        -0.22726242569996813,
+        -0.10428783357520251,
+        -0.5277009926570252,
+        -0.1215127981777566
+      ],
+      [
+        0.8,
+        0.37715891924675465,
+        -0.7695722891411478,
+        0.8288568290833989,
+        -0.769653883336268
+      ],
+      [
+        0.8,
+        0.08703667367232788,
+        1.0284938069830296,
+        -0.5277009926570252,
+        0.9008967446343695
+      ],
+      [
+        0.9,
+        -0.2284712683898605,
+        -0.60280165872563,
+        -0.5936636167391532,
+        -0.6077117893159265
+      ],
+      [
+        0.8,
+        -0.20308557190209822,
+        -0.7695722891411478,
+        1.8055784607365053,
+        -0.769653883336268
+      ],
+      [
+        0.9,
+        -0.7180525577967063,
+        0.42883876392561565,
+        -0.5936636167391532,
+        0.3417553473141806
+      ],
+      [
+        0.9,
+        -0.8948458011936228,
+        -0.8657688252837913,
+        0.10835505601151667,
+        -0.8658606187533016
+      ],
+      [
+        0.9,
+        0.7098928696399249,
+        1.5211639173210545,
+        -0.5936636167391532,
+        1.6905999397891007
+      ],
+      [
+        0.8,
+        0.3408936385499517,
+        -0.050345850691476846,
+        -0.5277009926570252,
+        -0.09607861667176415
+      ],
+      [
+        0.7,
+        0.29828193373120765,
+        -0.6733757529985043,
+        0.9389075823720896,
+        -0.6734471479192345
+      ],
+      [
+        0.7,
+        -0.08250351358522771,
+        0.6167366709705926,
+        -0.461738368574897,
+        0.7178988636368034
+      ],
+      [
+        0.8,
+        -0.5294730981733292,
+        -0.6976496452961815,
+        -0.5277009926570252,
+        -0.7020286058960059
+      ],
+      [
+        0.8,
+        -0.5294730981733292,
+        -0.7695722891411478,
+        1.7241849914320793,
+        -0.769653883336268
+      ],
+      [
+        0.8,
+        -0.8195953437477557,
+        0.2733060466108754,
+        -0.5277009926570252,
+        0.36282264757467997
+      ],
+      [
+        0.8,
+        -0.867949051343493,
+        -0.7695722891411478,
+        0.3404960132568482,
+        -0.769653883336268
+      ],
+      [
+        0.7,
+        0.39347829556031594,
+        1.041529786179929,
+        -0.461738368574897,
+        1.0611097041574287
+      ],
+      [
+        0.7,
+        0.01269284824388052,
+        -0.32724802949460047,
+        -0.461738368574897,
+        -0.29500499120343243
+      ],
+      [
+        0.6,
+        0.010879584209040446,
+        -0.5771792168558608,
+        0.7437328257691879,
+        -0.577240412502201
+      ],
+      [
+        0.6,
+        -0.2067120999717791,
+        0.5690879194233022,
+        -0.3957757444927688,
+        0.5906964953909195
+      ]
+    ]
+  },
+  "python_output": {
+    "method": "uniform_full_interval",
+    "fallback_reason": "fit_unavailable",
+    "fit_day_count": 0,
+    "customer_days": [
+      [
+        20.001666666666658,
+        20.001666666666644,
+        20.001666666666644,
+        20.001666666666644,
+        20.001666666666644,
+        31.071428571428573,
+        31.071428571428573,
+        31.071428571428573,
+        31.071428571428573,
+        31.071428571428573,
+        31.071428571428573,
+        31.071428571428573,
+        11.09375,
+        11.09375,
+        11.09375,
+        11.09375,
+        11.09375,
+        11.09375,
+        11.09375,
+        11.09375
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        17.15,
+        17.15,
+        17.15,
+        17.15,
+        17.15,
+        null,
+        null,
+        null,
+        28.0,
+        28.0,
+        28.0,
+        28.0,
+        28.0,
+        28.0,
+        null,
+        null
+      ],
+      [
+        23.075,
+        23.075,
+        23.075,
+        23.075,
+        23.075,
+        23.075,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        13.694444444444443,
+        13.694444444444443,
+        13.694444444444443,
+        13.694444444444443,
+        13.694444444444443,
+        13.694444444444443,
+        13.694444444444443,
+        13.694444444444443,
+        13.694444444444443
+      ],
+      [
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        26.025,
+        26.025,
+        26.025,
+        26.025,
+        26.025,
+        26.025,
+        26.025,
+        26.025,
+        26.025,
+        26.025,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        12.166666666666666,
+        12.166666666666666,
+        12.166666666666666,
+        null,
+        null,
+        null,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0
+      ],
+      [
+        null,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        20.02777777777778,
+        20.02777777777778,
+        20.02777777777778,
+        20.02777777777778,
+        20.02777777777778,
+        20.02777777777778,
+        20.02777777777778,
+        20.02777777777778,
+        20.02777777777778,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        15.0,
+        15.0,
+        15.0,
+        15.0,
+        15.0,
+        15.0,
+        15.0,
+        24.975,
+        24.975,
+        24.975,
+        24.975,
+        24.975,
+        24.975,
+        24.975,
+        24.975,
+        24.975,
+        24.975
+      ],
+      [
+        32.05,
+        32.05,
+        32.05,
+        32.05,
+        32.05,
+        null,
+        null,
+        null,
+        null,
+        12.045454545454545,
+        12.045454545454545,
+        12.045454545454545,
+        12.045454545454545,
+        12.045454545454545,
+        12.045454545454545,
+        12.045454545454545,
+        12.045454545454545,
+        12.045454545454545,
+        12.045454545454545,
+        12.045454545454545
+      ],
+      [
+        18.07142857142856,
+        18.071428571428573,
+        18.071428571428573,
+        18.071428571428573,
+        18.071428571428573,
+        18.071428571428573,
+        18.071428571428573,
+        29.125,
+        29.125,
+        29.125,
+        29.125,
+        29.125,
+        29.125,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0
+      ]
+    ],
+    "aggregate": [
+      140.38976190476188,
+      149.38976190476188,
+      149.38976190476188,
+      152.22309523809523,
+      169.3730952380952,
+      148.39285714285717,
+      128.31785714285715,
+      150.39920634920634,
+      150.39920634920634,
+      136.2946608946609,
+      120.2446608946609,
+      130.9391053391053,
+      138.96142676767676,
+      118.83642676767677,
+      118.83642676767677,
+      121.83642676767677,
+      101.808648989899,
+      101.808648989899,
+      73.80864898989898,
+      73.80864898989898
+    ]
+  },
+  "fitted_comparison": {
+    "fit_status": "FullRank",
+    "fit_day_count": 20,
+    "regression_rank": 5,
+    "fit_errors": [
+      {
+        "fit_number": 1,
+        "sweep_number": 0,
+        "mean_squared_error": 191.5882505411316
+      },
+      {
+        "fit_number": 1,
+        "sweep_number": 1,
+        "mean_squared_error": 191.5197402561345
+      },
+      {
+        "fit_number": 1,
+        "sweep_number": 2,
+        "mean_squared_error": 191.4512680535609
+      },
+      {
+        "fit_number": 2,
+        "sweep_number": 0,
+        "mean_squared_error": 191.45126073569088
+      },
+      {
+        "fit_number": 2,
+        "sweep_number": 1,
+        "mean_squared_error": 191.38281352368745
+      },
+      {
+        "fit_number": 2,
+        "sweep_number": 2,
+        "mean_squared_error": 191.31440435828395
+      }
+    ],
+    "customer_days": [
+      [
+        20.001666666666658,
+        20.001666666666644,
+        20.001666666666644,
+        20.001666666666644,
+        20.001666666666644,
+        31.070147437324326,
+        31.072967842665644,
+        31.071356007712144,
+        31.071396815362,
+        31.072192229478436,
+        31.071906817985464,
+        31.07003284947199,
+        11.09375,
+        11.09375,
+        11.09375,
+        11.09375,
+        11.09375,
+        11.09375,
+        11.09375,
+        11.09375
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        17.145335464085374,
+        17.143826926038262,
+        17.159896186728464,
+        17.150349867048245,
+        17.150591556099663,
+        null,
+        null,
+        null,
+        27.996770085552317,
+        27.99994847130992,
+        27.998755321462983,
+        27.999548189985997,
+        28.001663418452917,
+        28.00331451323586,
+        null,
+        null
+      ],
+      [
+        23.080528974380314,
+        23.074022755323405,
+        23.076445565118515,
+        23.071968699013215,
+        23.074276444154197,
+        23.072757562010334,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        13.69425960180278,
+        13.694340340900224,
+        13.694431779368644,
+        13.694397453832364,
+        13.69442026373983,
+        13.694481116409252,
+        13.694528616488846,
+        13.694600528194316,
+        13.694540299263723
+      ],
+      [
+        9.004431166737469,
+        8.9967604859676,
+        8.997270522809112,
+        8.9967604859676,
+        8.9967604859676,
+        8.9967604859676,
+        9.011560475642913,
+        8.999697778483762,
+        8.999998112456339,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        26.025242931794523,
+        26.024771462497167,
+        26.0249470453398,
+        26.024622600671904,
+        26.02478984787698,
+        26.024679771238453,
+        26.02553752345041,
+        26.02504734247499,
+        26.025059752637283,
+        26.025301722018504,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        12.172712085354185,
+        12.162287323622868,
+        12.165000591022947,
+        null,
+        null,
+        null,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.999394964313528,
+        2.999787058174588,
+        3.000093116881837,
+        3.0005564677663763,
+        3.0001683928636704
+      ],
+      [
+        null,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        20.027284315430663,
+        20.027350594460334,
+        20.028642881808565,
+        20.02817919656076,
+        20.025134646801785,
+        20.027368647953445,
+        20.028942988468074,
+        20.028351989045387,
+        20.02874473947099,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        14.994600809946002,
+        14.995023731863359,
+        14.994600809946002,
+        15.009952445118243,
+        15.000165148074936,
+        15.000412931032582,
+        15.005244124018871,
+        24.97343079164466,
+        24.967453806499844,
+        24.971839542565295,
+        24.9749302491182,
+        24.973770013598827,
+        24.974541051565033,
+        24.976598040677942,
+        24.978203623398073,
+        24.980634360110237,
+        24.9785985208219
+      ],
+      [
+        32.0576781208481,
+        32.047845291707624,
+        32.05150735732935,
+        32.0447403611278,
+        32.048228868987124,
+        null,
+        null,
+        null,
+        null,
+        12.044838479124046,
+        12.044129984884636,
+        12.041118832229365,
+        12.04289094379765,
+        12.045297551580303,
+        12.04439412325605,
+        12.044994499239925,
+        12.046596193219155,
+        12.047846395328436,
+        12.049739111396597,
+        12.04815388594384
+      ],
+      [
+        18.07142857142856,
+        18.071428571428573,
+        18.071428571428573,
+        18.071428571428573,
+        18.071428571428573,
+        18.071428571428573,
+        18.071428571428573,
+        29.124963278146033,
+        29.125020547502817,
+        29.126137185766705,
+        29.125736706905965,
+        29.12310594710439,
+        29.12503633457409,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0
+      ]
+    ],
+    "aggregate": [
+      140.4136885172098,
+      149.3787825572139,
+      149.38826631971494,
+      152.20578819482174,
+      169.35751008102986,
+      148.37420156395356,
+      128.35134304503424,
+      150.3988637373708,
+      150.39983030955102,
+      136.30235662221514,
+      120.24338349798148,
+      130.92110568391016,
+      138.95199589534303,
+      118.83730103984514,
+      118.83341890119561,
+      121.83539370831531,
+      101.81287582693386,
+      101.81773626533305,
+      73.81928046746754,
+      73.81521109889313
+    ]
+  }
+}
